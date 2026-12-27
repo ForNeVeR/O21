@@ -64,21 +64,21 @@ module Movement =
         Assert.Equal(GameRules.PlayerStartingPosition + Vector(1, 0), gameEngine.Player.TopLeft)
 
         [<Fact>]
-        let ``Player keeps direction when horizontal speed becomes zero``(): unit =
-            let gameEngine =
-                { newEngine with
-                    Player = newEngine.Player |> giveAbilities [| AbilityType.AllowTurn |] }
-            let gameEngine, _ = gameEngine.ApplyCommand <| VelocityDelta(Vector(-1, 0))
-            Assert.Equal(HorizontalDirection.Left, gameEngine.Player.Direction)
-            let gameEngine, _ = gameEngine.ApplyCommand <| VelocityDelta(Vector(1, 0))
-            Assert.Equal(0, gameEngine.Player.Velocity.X)
-            Assert.Equal(HorizontalDirection.Left, gameEngine.Player.Direction)
+    let ``Player keeps direction when horizontal speed becomes zero``(): unit =
+        let gameEngine =
+            { newEngine with
+                Player = newEngine.Player |> giveAbilities [| AbilityType.AllowTurn |] }
+        let gameEngine, _ = gameEngine.ApplyCommand <| VelocityDelta(Vector(-1, 0))
+        Assert.Equal(HorizontalDirection.Left, gameEngine.Player.Direction)
+        let gameEngine, _ = gameEngine.ApplyCommand <| VelocityDelta(Vector(1, 0))
+        Assert.Equal(0, gameEngine.Player.Velocity.X)
+        Assert.Equal(HorizontalDirection.Left, gameEngine.Player.Direction)
 
-            let gameEngine, _ = gameEngine.ApplyCommand <| VelocityDelta(Vector(1, 0))
-            Assert.Equal(HorizontalDirection.Right, gameEngine.Player.Direction)
-            let gameEngine, _ = gameEngine.ApplyCommand <| VelocityDelta(Vector(-1, 0))
-            Assert.Equal(0, gameEngine.Player.Velocity.X)
-            Assert.Equal(HorizontalDirection.Right, gameEngine.Player.Direction)
+        let gameEngine, _ = gameEngine.ApplyCommand <| VelocityDelta(Vector(1, 0))
+        Assert.Equal(HorizontalDirection.Right, gameEngine.Player.Direction)
+        let gameEngine, _ = gameEngine.ApplyCommand <| VelocityDelta(Vector(-1, 0))
+        Assert.Equal(0, gameEngine.Player.Velocity.X)
+        Assert.Equal(HorizontalDirection.Right, gameEngine.Player.Direction)
 
 module Shooting =
 
