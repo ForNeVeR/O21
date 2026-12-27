@@ -149,7 +149,9 @@ type GameEngine = {
                 if this.Player.Can AbilityType.AllowTurn then
                     if newVelocity.X < 0
                         then HorizontalDirection.Left
-                        else HorizontalDirection.Right
+                        elif newVelocity.X > 0
+                        then HorizontalDirection.Right
+                    else this.Player.Direction
                 else this.Player.Direction
             { this with
                 GameEngine.Player.Velocity = newVelocity
